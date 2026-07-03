@@ -1,0 +1,1193 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Introdução à linguagem de programação VB.NET com exemplos">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/br-vbnet-mars-2004/gerenciamento-de-eventos.html">
+      
+      
+        <link rel="prev" href="interfaces-graficas-com-vbnet-e-vsnet.html">
+      
+      
+        <link rel="next" href="acesso-as-bases-de-dados.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>6. Gerenciamento de eventos - Introdução à linguagem de programação VB.NET com exemplos</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Introdução à linguagem de programação VB.NET com exemplos";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#6-gerenciamento-de-eventos" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Introdução à linguagem de programação VB.NET com exemplos" class="md-header__button md-logo" aria-label="Introdução à linguagem de programação VB.NET com exemplos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introdução à linguagem de programação VB.NET com exemplos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6. Gerenciamento de eventos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Alternar para o modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Alternar para o modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Alternar para o modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Alternar para o modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/br-vbnet-mars-2004" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Introdução à linguagem de programação VB.NET com exemplos" class="md-nav__button md-logo" aria-label="Introdução à linguagem de programação VB.NET com exemplos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introdução à linguagem de programação VB.NET com exemplos
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/br-vbnet-mars-2004" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bem-vindos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="introducao.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introdução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nocoes-basicas-da-linguagem-vbnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Noções básicas da linguagem VB.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="classes-estruturas-interfaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Classes, estruturas, interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="classes-net-de-uso-comum.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Classes .NET de uso comum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="interfaces-graficas-com-vbnet-e-vsnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Interfaces gráficas com VB.NET e VS.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Gerenciamento de eventos
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="gerenciamento-de-eventos.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Gerenciamento de eventos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61-objetos-delegate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Objetos delegate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-gerenciamento-de-eventos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Gerenciamento de eventos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2. Gerenciamento de eventos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#621-declaracao-de-um-evento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.1. Declaração de um evento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#622-definir-os-manipuladores-de-um-evento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.2. Definir os manipuladores de um evento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#623-disparar-um-evento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.3. Disparar um evento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#624-um-exemplo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.4. Um exemplo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="acesso-as-bases-de-dados.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Acesso às bases de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="----os-threads-de-execucao.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.     Os threads de execução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="programacao-tcp-ip.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Programação TCP-IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="servicos-da-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Serviços da Web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="continua.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Continua…
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="6-gerenciamento-de-eventos">6. <span style="color: #365f91">Gerenciamento de eventos</span></h1>
+<p>No capítulo anterior, abordamos o conceito de eventos vinculados a componentes. Veremos agora como criar eventos em nossas próprias classes. Trata-se de um conceito complexo que não interessará aos desenvolvedores iniciantes, aos quais recomendamos passar diretamente para o próximo capítulo.</p>
+<h2 id="61-objetos-delegate">6.1. <span style="color: #4f81bd">Objetos delegate</span></h2>
+<p>A instrução</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">    </span><span class="k">Delegate</span><span class="w"> </span><span class="k">Function</span><span class="w"> </span><span class="nf">opération</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">n1</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="p">,</span><span class="w"> </span><span class="k">ByVal</span><span class="w"> </span><span class="n">n2</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="p">)</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span>
+</code></pre></div>
+<p>define um tipo chamado <em>opération,</em> que é, na verdade, um protótipo de função que aceita dois inteiros e retorna um inteiro. É a palavra-chave <span style="color: #0000ff">delegate </span>que faz de <em>opération</em> uma definição de protótipo de função. O tipo [opération] pode ser atribuído a uma variável da seguinte maneira:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-vbscript">
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Dim</span> op <span style="color:#0000ff">As</span> <span style="color:#0000ff">New</span> opération(<span style="color:#0000ff">AddressOf</span> [fonction])</span></span>
+</code></pre></div>
+
+<p>Uma variável do tipo [délégué] é criada como um objeto. O parâmetro do construtor é a função associada à instância do delegado. Em VB, essa função é fornecida na forma AddressOf função, onde [fonction] é o nome da função. Uma vez criada a instância de um delegado, ela pode ser usada como uma função:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-vbscript">
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; executa-se a função delegada</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Dim</span> n <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span> = op(4, 7)</span></span>
+</code></pre></div>
+
+<p>O delegado [opération] foi definido para receber dois parâmetros do tipo [integer] e retornar um resultado do mesmo tipo. Portanto, sua instância [op], apresentada acima, é utilizada como tal função. Consideremos o seguinte exemplo:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-vb.net">
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; funções delegadas</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">Imports</span> System</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">Public</span> <span style="color:#0000ff">Class</span> delegate1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; definição de um protótipo de função</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; aceita 2 inteiros como parâmetros e retorna um inteiro</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Delegate</span> <span style="color:#0000ff">Function</span> opération(<span style="color:#0000ff">ByVal</span> n1 <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span>, <span style="color:#0000ff">ByVal</span> n2 <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span>) <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; dois métodos de instância correspondentes ao protótipo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; adicionar</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Function</span> ajouter(<span style="color:#0000ff">ByVal</span> n1 <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span>, <span style="color:#0000ff">ByVal</span> n2 <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span>) <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Console.Out.WriteLine((&quot;ajouter(&quot; &amp; n1 &amp; &quot;,&quot; &amp; n2 &amp; &quot;)&quot;))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Return</span> n1 + n2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Function</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; subtrair</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Function</span> soustraire(<span style="color:#0000ff">ByVal</span> n1 <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span>, <span style="color:#0000ff">ByVal</span> n2 <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span>) <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Console.Out.WriteLine((&quot;soustraire(&quot; &amp; n1 &amp; &quot;,&quot; &amp; n2 &amp; &quot;)&quot;))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Return</span> n1 - n2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Function</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; um método estático correspondente ao protótipo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Shared</span> <span style="color:#0000ff">Function</span> augmenter(<span style="color:#0000ff">ByVal</span> n1 <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span>, <span style="color:#0000ff">ByVal</span> n2 <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span>) <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Console.Out.WriteLine((&quot;augmenter(&quot; &amp; n1 &amp; &quot;,&quot; &amp; n2 &amp; &quot;)&quot;))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Return</span> n1 + 2 * n2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Function</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; programa de teste</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Shared</span> <span style="color:#0000ff">Sub</span> Main()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; define-se um objeto do tipo operação para registrar funções nele</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; registra-se a função estática aumentar</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Dim</span> op <span style="color:#0000ff">As</span> <span style="color:#0000ff">New</span> opération(<span style="color:#0000ff">AddressOf</span> delegate1.augmenter)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; executa-se o delegado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Dim</span> n <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span> = op(4, 7)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Console.Out.WriteLine((&quot;n=&quot; &amp; n))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; criação de um objeto c1 do tipo class1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Dim</span> c1 <span style="color:#0000ff">As</span> <span style="color:#0000ff">New</span> delegate1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; registra-se no delegado o método “adicionar” de c1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        op = <span style="color:#0000ff">New</span> delegate1.opération(<span style="color:#0000ff">AddressOf</span> c1.ajouter)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; execução do objeto delegado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        n = op(2, 3)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Console.Out.WriteLine((&quot;n=&quot; &amp; n))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; registra-se no delegado o método “subtrair” de c1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        op = <span style="color:#0000ff">New</span> delegate1.opération(<span style="color:#0000ff">AddressOf</span> c1.soustraire)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        n = op(2, 3)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Console.Out.WriteLine((&quot;n=&quot; &amp; n))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Sub</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">End</span> <span style="color:#0000ff">Class</span></span></span>
+</code></pre></div>
+
+<p>Os resultados da execução são os seguintes:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>augmenter(4,7)
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>n=18
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ajouter(2,3)
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>n=5
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>soustraire(2,3)
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>n=-1
+</code></pre></div>
+<h2 id="62-gerenciamento-de-eventos">6.2. <span style="color: #4f81bd">Gerenciamento de eventos</span></h2>
+<p>Para que serve um objeto do tipo <em>delegate</em>?</p>
+<p>Como veremos no exemplo a seguir, ele serve principalmente para o gerenciamento de eventos. Uma classe <em>C1</em> pode gerar eventos <em>evti</em>. Durante um evento <em>evti</em>, um objeto do tipo <em>C1</em> iniciará a execução de um objeto <em>evtiDéclenché</em> do tipo <em>delegate</em>. Todas as funções registradas no objeto delegado <em>evtiDéclenché</em> serão então executadas. Se um objeto <em>C2</em> que utiliza um objeto <em>C1</em> quiser ser notificado sobre a ocorrência do evento <em>evti</em> no objeto <em>C1</em>, ele registrará um de seus métodos <em>C2.f</em> no objeto delegado <em>C1.evtiDéclenché</em> do objeto <em>C1,</em> para que o método <em>C2.f</em> seja executado sempre que oevento <em>evti</em> ocorrer no objeto <em>C1</em>. Como o objeto delegado <em>C1.evtiDéclenché</em> pode registrar várias funções, diferentes objetos <em>Ci</em> poderão se registrar junto ao delegado <em>C1.evtiDéclenché</em> para serem notificados sobre o evento <em>evti</em> no <em>C1</em>. </p>
+<h3 id="621-declaracao-de-um-evento">6.2.1. <span style="color: #4f81bd">Declaração de um evento</span></h3>
+<p>Um evento é declarado da seguinte maneira (1):</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-vb.net">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">Delegate</span> <span style="color:#0000ff">Sub</span> proc(<span style="color:#0000ff">liste d&#x27;arguments</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Public Event événement as proc</span></span>
+</code></pre></div>
+
+<p>ou (2)</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-vb.net">
+<span class="odt-code-line"><span class="odt-code-line-content">Public Event événement(<span style="color:#0000ff">liste d&#x27;arguments</span>)</span></span>
+</code></pre></div>
+
+<p>A palavra-chave [Event] define um dado como um evento. Associamos ao evento a assinatura que os gerenciadores do mesmo deverão ter. É possível definir essa assinatura por meio de um delegado (método 1) ou diretamente (método 2).</p>
+<h3 id="622-definir-os-manipuladores-de-um-evento">6.2.2. <span style="color: #4f81bd">Definir os manipuladores de um evento</span></h3>
+<p>Quando um evento é acionado pela instrução [RaiseEvent], ele deve ser processado. Os procedimentos encarregados de processar os eventos são chamados de manipuladores de eventos. Ao criar um objeto [Event], apenas a assinatura dos manipuladores do evento é declarada. Essa assinatura é a do objeto [delegate] associado ao evento. Feito isso, será possível associar manipuladores ao evento. Esses manipuladores são procedimentos que devem ter a mesma assinatura que o [delegate] associado ao evento. Para associar um manipulador de evento a um evento, utiliza-se a instrução [AddHandler] com a seguinte sintaxe:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>AddHandler event, AddressOf eventhandler
+</code></pre></div>
+<ul>
+  <li><b>event</b>: variável de evento à qual se associa um novo manipulador de eventos
+  </li>
+  <li><b>eventhandler</b>: nome do manipulador de eventos — deve ter a assinatura do [délégué] associado ao evento
+  </li>
+</ul>
+
+<p>É possível associar quantos manipuladores de eventos forem desejados a um evento. Todos eles serão executados quando o evento ao qual estão associados for acionado.</p>
+<h3 id="623-disparar-um-evento">6.2.3. <span style="color: #4f81bd">Disparar um evento</span></h3>
+<p>Para acionar um evento por meio de programa, utiliza-se a instrução [RaiseEvent]:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">RaiseEvent</span><span class="w"> </span><span class="n">eventname</span><span class="o">[</span><span class="p">(</span><span class="w"> </span><span class="n">argumentlist</span><span class="w"> </span><span class="p">)</span><span class="o">]</span>
+</code></pre></div>
+<ul>
+  <li><b>eventname</b>: variável de evento (declarada com a palavra-chave Event)
+  </li>
+  <li><b>argumentlist</b>: argumentos do delegado associado ao evento.
+  </li>
+</ul>
+
+<p>Todos os manipuladores que foram associados ao evento pela instrução AddHandler serão chamados. Eles receberão como parâmetros os parâmetros definidos na assinatura do evento.</p>
+<h3 id="624-um-exemplo">6.2.4. <span style="color: #4f81bd">Um exemplo</span></h3>
+<p>Consideremos o seguinte exemplo:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-vb.net">
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27;gerenciamento de eventos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">Imports</span> System</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">Public</span> <span style="color:#0000ff">Class</span> myEventArgs</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Inherits</span> EventArgs</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; a classe de um evento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; atributo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Private</span> _saisie <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; construtor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Sub</span> <span style="color:#0000ff">New</span>(<span style="color:#0000ff">ByVal</span> saisie <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        _saisie = saisie</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Sub</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; propriedade inserida como somente leitura</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Overrides</span> <span style="color:#0000ff">Function</span> ToString() <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Return</span> _saisie</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Function</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">End</span> <span style="color:#0000ff">Class</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">Public</span> <span style="color:#0000ff">Class</span> émetteur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; a classe emissora de um evento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; atributo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Private</span> _nom <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span>    <span style="font-weight:bold;color:#ff0000">&#x27; nom de l&#x27;émetteur</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; construtor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Sub</span> <span style="color:#0000ff">New</span>(<span style="color:#0000ff">ByVal</span> nom <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        _nom = nom</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Sub</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; ToString</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Overrides</span> <span style="color:#0000ff">Function</span> ToString() <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Return</span> _nom</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Function</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; o protótipo das funções responsáveis pelo tratamento do evento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Delegate</span> <span style="color:#0000ff">Sub</span> _evtHandler(<span style="color:#0000ff">ByVal</span> sender <span style="color:#0000ff">As</span> <span style="color:#0000ff">Object</span>, <span style="color:#0000ff">ByVal</span> evt <span style="color:#0000ff">As</span> myEventArgs)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; o conjunto de gerenciadores de eventos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Event</span> evtHandler <span style="color:#0000ff">As</span> _evtHandler</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; método para solicitar a emissão de um evento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Sub</span> envoyerEvt(<span style="color:#0000ff">ByVal</span> evt <span style="color:#0000ff">As</span> myEventArgs)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; notificamos todos os assinantes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; age-se como se o evento tivesse origem aqui</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">RaiseEvent</span> evtHandler(<span style="color:#0000ff">Me</span>, evt)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Sub</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">End</span> <span style="color:#0000ff">Class</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; uma classe de processamento do evento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">Public</span> <span style="color:#0000ff">Class</span> souscripteur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; atributo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Private</span> nom <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span>    <span style="font-weight:bold;color:#ff0000">&#x27; nom du souscripteur</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Private</span> sender <span style="color:#0000ff">As</span> émetteur    <span style="font-weight:bold;color:#ff0000">&#x27; l&#x27;émetteur des évts</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; construtor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Sub</span> <span style="color:#0000ff">New</span>(<span style="color:#0000ff">ByVal</span> nom <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span>, <span style="color:#0000ff">ByVal</span> e <span style="color:#0000ff">As</span> émetteur)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; registramos o nome do assinante</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Me</span>.nom = nom</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; e o emissor dos eventos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Me</span>.sender = e</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; inscreve-se para receber os eventos do emissor e</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">AddHandler</span> e.evtHandler, <span style="color:#0000ff">AddressOf</span> traitementEvt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Sub</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; gerenciador de eventos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Sub</span> traitementEvt(<span style="color:#0000ff">ByVal</span> sender <span style="color:#0000ff">As</span> <span style="color:#0000ff">Object</span>, <span style="color:#0000ff">ByVal</span> evt <span style="color:#0000ff">As</span> myEventArgs)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; exibição de eventos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Console.Out.WriteLine((&quot;L&#x27;objet [&quot; + sender.ToString + &quot;] a signalé la saisie erronée [&quot; + evt.ToString + &quot;] au souscripteur [&quot; + nom + &quot;]&quot;))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Sub</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">End</span> <span style="color:#0000ff">Class</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; um programa de teste</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">Public</span> <span style="color:#0000ff">Class</span> test</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Shared</span> <span style="color:#0000ff">Sub</span> Main()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; criação de um emissor de eventos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Dim</span> émetteur1 <span style="color:#0000ff">As</span> <span style="color:#0000ff">New</span> émetteur(&quot;émetteur1&quot;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; criação de uma tabela de assinantes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; para os eventos emitidos pelo emissor1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Dim</span> souscripteurs() <span style="color:#0000ff">As</span> souscripteur = {<span style="color:#0000ff">New</span> souscripteur(&quot;s1&quot;, émetteur1), <span style="color:#0000ff">New</span> souscripteur(&quot;s2&quot;, émetteur1)}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; lê-se uma sequência de números inteiros do teclado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; assim que um deles estiver incorreto, emite-se um evento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Console.Out.Write(&quot;Nombre entier (rien pour arrêter) : &quot;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Dim</span> saisie <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span> = Console.In.ReadLine().Trim()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; enquanto a linha inserida não estiver vazia</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">While</span> saisie &lt;&gt; &quot;&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            &#x27; a entrada é um número inteiro?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">Try</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">Dim</span> n <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span> = <span style="color:#0000ff">Integer</span>.Parse(saisie)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">Catch</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                &#x27; não é um número inteiro</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                &#x27; avisa-se a todos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                émetteur1.envoyerEvt(<span style="color:#0000ff">New</span> myEventArgs(saisie))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">End</span> <span style="color:#0000ff">Try</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            &#x27; avisa-se a todos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            &#x27; nova entrada</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            Console.Out.Write(&quot;Nombre entier (rien pour arrêter) : &quot;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            saisie = Console.In.ReadLine().Trim()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">End</span> <span style="color:#0000ff">While</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; fim</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Environment.Exit(0)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Sub</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">End</span> <span style="color:#0000ff">Class</span></span></span>
+</code></pre></div>
+
+<p>O código anterior é bastante complexo. Vamos detalhá-lo. Em um gerenciamento de eventos, há um emissor de eventos (<em>sender</em>) que envia os detalhes dos eventos (<em>EventArgs</em>) aos assinantes que se declararam interessados nos eventos em questão. A classe emissora dos eventos é, neste caso, a seguinte:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-vb.net">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">Public</span> <span style="color:#0000ff">Class</span> émetteur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; a classe emissora de um evento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; atributo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Private</span> _nom <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span>    <span style="font-weight:bold;color:#ff0000">&#x27; nom de l&#x27;émetteur</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; construtor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Sub</span> <span style="color:#0000ff">New</span>(<span style="color:#0000ff">ByVal</span> nom <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        _nom = nom</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Sub</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; ToString</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Overrides</span> <span style="color:#0000ff">Function</span> ToString() <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Return</span> _nom</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Function</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; o protótipo das funções responsáveis pelo tratamento do evento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Delegate</span> <span style="color:#0000ff">Sub</span> _evtHandler(<span style="color:#0000ff">ByVal</span> sender <span style="color:#0000ff">As</span> <span style="color:#0000ff">Object</span>, <span style="color:#0000ff">ByVal</span> evt <span style="color:#0000ff">As</span> myEventArgs)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; o conjunto de gerenciadores de eventos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Event</span> evtHandler <span style="color:#0000ff">As</span> _evtHandler</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; método para solicitar a emissão de um evento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Sub</span> envoyerEvt(<span style="color:#0000ff">ByVal</span> evt <span style="color:#0000ff">As</span> myEventArgs)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; notificamos todos os assinantes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; age-se como se o evento tivesse origem aqui</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">RaiseEvent</span> evtHandler(<span style="color:#0000ff">Me</span>, evt)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Sub</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">End</span> <span style="color:#0000ff">Class</span></span></span>
+</code></pre></div>
+
+<p>Cada objeto <em>émetteur</em> possui um <em>nom</em> definido por padrão. O método <em>ToString</em> foi redefinido de forma que, ao transformar um objeto <em>émetteur</em> em <em>string,</em>, seja recuperado o nome deste último. A classe define um evento:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-vb.net">
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; o protótipo das funções responsáveis pelo tratamento do evento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Delegate</span> <span style="color:#0000ff">Sub</span> _evtHandler(<span style="color:#0000ff">ByVal</span> sender <span style="color:#0000ff">As</span> <span style="color:#0000ff">Object</span>, <span style="color:#0000ff">ByVal</span> evt <span style="color:#0000ff">As</span> myEventArgs)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; o evento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Event</span> evtHandler <span style="color:#0000ff">As</span> _evtHandler</span></span>
+</code></pre></div>
+
+<p>O primeiro argumento de uma função de tratamento de um evento será o objeto que emite o evento. O segundo argumento será do tipo <em>myEventArgs</em>, um objeto que fornecerá detalhes sobre o evento e sobre o qual voltaremos a falar. Para poder acionar um evento de fora de um objeto <em>émetteur</em>, adicionamos à classe o método <em>envoyerEvt</em>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-vb.net">
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; método para solicitar a emissão de um evento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Sub</span> envoyerEvt(<span style="color:#0000ff">ByVal</span> evt <span style="color:#0000ff">As</span> myEventArgs)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; avisamos todos os assinantes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; trata-se como se o evento tivesse origem aqui</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">RaiseEvent</span> evtHandler(<span style="color:#0000ff">Me</span>, evt)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Sub</span></span></span>
+</code></pre></div>
+
+<p>Precisamos definir quais serão os tipos de eventos acionados pela classe <em>émetteur</em>. Para isso, definimos a classe <em>myEventArgs</em>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-vb.net">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">Public</span> <span style="color:#0000ff">Class</span> myEventArgs</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; a classe de um evento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; atributo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Private</span> _saisie <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; construtor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Sub</span> <span style="color:#0000ff">New</span>(<span style="color:#0000ff">ByVal</span> saisie <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        _saisie = saisie</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Sub</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; propriedade inserida como somente leitura</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Overrides</span> <span style="color:#0000ff">Function</span> ToString() <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Return</span> _saisie</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Function</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">End</span> <span style="color:#0000ff">Class</span></span></span>
+</code></pre></div>
+
+<p>Os eventos que nos interessam são entradas incorretas no teclado. Solicitaremos que um usuário digite números inteiros no teclado e, assim que ele digitar uma sequência que não represente um número inteiro, um evento será acionado. Como detalhe do evento, nos limitaremos a fornecer a entrada incorreta. Esse é o significado do atributo <em>_saisie</em> da classe. Um objeto <em>myEventArgs</em> é, portanto, criado com a entrada incorreta como parâmetro. Além disso, redefinimos o método <em>ToString</em> para que, ao converter um objeto <em>myEventArgs</em> em string, obtenhamos o atributo <em>_saisie</em>. </p>
+<p>Definimos o emissor dos eventos e o tipo de eventos que ele emite. Em seguida, definimos o tipo de assinantes interessados nesses eventos.</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-vb.net">
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; uma classe de tratamento do evento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Class</span> souscripteur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; atributo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Private</span> nom <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span>     <span style="font-weight:bold;color:#ff0000">&#x27; nom du souscripteur</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Private</span> sender <span style="color:#0000ff">As</span> émetteur     <span style="font-weight:bold;color:#ff0000">&#x27; l&#x27;émetteur des évts</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; construtor</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Sub</span> <span style="color:#0000ff">New</span>(<span style="color:#0000ff">ByVal</span> nom <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span>, <span style="color:#0000ff">ByVal</span> e <span style="color:#0000ff">As</span> émetteur)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            &#x27; registra-se o nome do assinante</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">Me</span>.nom = nom</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            &#x27; e o emissor dos eventos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">Me</span>.sender = e</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            &#x27; inscreve-se para receber os eventos do emissor e</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">AddHandler</span> e.evtHandler, <span style="color:#0000ff">AddressOf</span> traitementEvt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">End</span> <span style="color:#0000ff">Sub</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &#x27; gerenciador de eventos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Sub</span> traitementEvt(<span style="color:#0000ff">ByVal</span> sender <span style="color:#0000ff">As</span> <span style="color:#0000ff">Object</span>, <span style="color:#0000ff">ByVal</span> evt <span style="color:#0000ff">As</span> myEventArgs)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            &#x27; exibição de eventos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            Console.Out.WriteLine((&quot;L&#x27;objet [&quot; + sender.ToString + &quot;] a signalé la saisie erronée [&quot; + evt.ToString + &quot;] au souscripteur [&quot; + nom + &quot;]&quot;))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">End</span> <span style="color:#0000ff">Sub</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">End</span> <span style="color:#0000ff">Class</span></span></span>
+</code></pre></div>
+
+<p>Um assinante será definido por dois parâmetros: seu nome (atributo <em>nom</em>) e o objeto <em>émetteur</em> cujos eventos ele deseja processar (atributo <em>sender</em>). Esses dois parâmetros serão passados ao construtor do objeto. Durante essa mesma criação, o assinante se inscreve para receber os eventos do emissor:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">            &#x27; inscreve-se para receber os eventos do emissor e</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">AddHandler</span> e.evtHandler, <span style="color:#0000ff">AddressOf</span> traitementEvt</span></span>
+</code></pre></div>
+
+<p>A função registrada junto ao emissor é <em>traitementEvt</em>. Este método da classe <em>souscripteur</em> exibe os dois argumentos que recebeu (<em>sender</em>, <em>evt</em>), bem como o nome do receptor (<em>nom</em>). Foram definidos o tipo dos eventos gerados, o tipo do emissor desses eventos e o tipo dos assinantes. Agora, basta implementá-los:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-vb.net">
+<span class="odt-code-line"><span class="odt-code-line-content">    &#x27; um programa de teste</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Class</span> test</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Public</span> <span style="color:#0000ff">Shared</span> <span style="color:#0000ff">Sub</span> Main()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            &#x27; criação de um emissor de eventos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">Dim</span> émetteur1 <span style="color:#0000ff">As</span> <span style="color:#0000ff">New</span> émetteur(&quot;émetteur1&quot;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            &#x27; criação de uma tabela de assinantes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            &#x27; para os eventos emitidos pelo emissor1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">Dim</span> souscripteurs() <span style="color:#0000ff">As</span> souscripteur = {<span style="color:#0000ff">New</span> souscripteur(&quot;s1&quot;, émetteur1), <span style="color:#0000ff">New</span> souscripteur(&quot;s2&quot;, émetteur1)}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            &#x27; lê-se uma sequência de números inteiros do teclado</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            &#x27; assim que um deles estiver incorreto, emite-se um evento</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            Console.Out.Write(&quot;Nombre entier (rien pour arrêter) : &quot;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">Dim</span> saisie <span style="color:#0000ff">As</span> <span style="color:#0000ff">String</span> = Console.In.ReadLine().Trim()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            &#x27; enquanto a linha inserida não estiver vazia</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">While</span> saisie &lt;&gt; &quot;&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                &#x27; a entrada é um número inteiro?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">Try</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#0000ff">Dim</span> n <span style="color:#0000ff">As</span> <span style="color:#0000ff">Integer</span> = <span style="color:#0000ff">Integer</span>.Parse(saisie)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">Catch</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    &#x27; não é um número inteiro</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    &#x27; avisa-se a todos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    émetteur1.envoyerEvt(<span style="color:#0000ff">New</span> myEventArgs(saisie))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">End</span> <span style="color:#0000ff">Try</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                &#x27; avisa-se a todos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                &#x27; nova entrada</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                Console.Out.Write(&quot;Nombre entier (rien pour arrêter) : &quot;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                saisie = Console.In.ReadLine().Trim()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">End</span> <span style="color:#0000ff">While</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            &#x27; fim</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            Environment.Exit(0)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">End</span> <span style="color:#0000ff">Sub</span></span></span>
+</code></pre></div>
+
+<p>Criamos um objeto <em>émetteur</em>:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-vbscript">
+<span class="odt-code-line"><span class="odt-code-line-content">         &#x27; criação de um emissor de eventos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Dim</span> émetteur1 <span style="color:#0000ff">As</span> <span style="color:#0000ff">New</span> émetteur(&quot;émetteur1&quot;)</span></span>
+</code></pre></div>
+
+<p>Criamos uma tabela com dois assinantes para os eventos emitidos pelo objeto <em>émetteur1</em>:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-vbscript">
+<span class="odt-code-line"><span class="odt-code-line-content">         &#x27; criação de uma tabela de assinantes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">         &#x27; para os eventos emitidos pelo emissor1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">Dim</span> souscripteurs() <span style="color:#0000ff">As</span> souscripteur = {<span style="color:#0000ff">New</span> souscripteur(&quot;s1&quot;, émetteur1), <span style="color:#0000ff">New</span> souscripteur(&quot;s2&quot;, émetteur1)}</span></span>
+</code></pre></div>
+
+<p>Solicitamos ao usuário que digite números inteiros no teclado. Assim que ocorrer uma entrada incorreta, solicitamos que <em>o émetteur1</em> envie um evento aos seus assinantes:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content">                 &#x27; avisamos a todos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                émetteur1.envoyerEvt(<span style="color:#0000ff">New</span> myEventArgs(saisie))</span></span>
+</code></pre></div>
+
+<p>O evento enviado é do tipo <em>myEventArgs</em> e contém a entrada incorreta. Os dois assinantes devem receber esse evento e sinalizá-lo. É o que mostra a execução a seguir.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>dos&gt;evt1
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Nombre entier (rien pour arrêter) : 4
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Nombre entier (rien pour arrêter) : a
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>L&#39;objet [émetteur1] a signalé la saisie erronée [a] au souscripteur [s1]
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>L&#39;objet [émetteur1] a signalé la saisie erronée [a] au souscripteur [s2]
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>Nombre entier (rien pour arrêter) : 1.6
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>L&#39;objet [émetteur1] a signalé la saisie erronée [1.6] au souscripteur [s1]
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>L&#39;objet [émetteur1] a signalé la saisie erronée [1.6] au souscripteur [s2]
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>Nombre entier (rien pour arrêter) :
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Este tutorial, escrito por <strong>Serge Tahé</strong>, é disponibilizado ao público de acordo com os termos da
+        <em>Creative Commons Atribuição – Sem uso comercial –
+        Compartilhamento igual 3.0 Inalterado</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
